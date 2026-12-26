@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>台股歷次股災谷底復原統計與 100 萬實戰投資指南（2003/06/30–2026/12/26）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+
+      --c-taiex: #64748b;
+      --c-taiex-bg: #f1f5f9;
+      --c-0050: #2563eb;
+      --c-0050-bg: #eff6ff;
+      --c-00631l: #d97706;
+      --c-00631l-bg: #fffbeb;
+      --c-00685l: #059669;
+      --c-00685l-bg: #ecfdf5;
+
+      --c-danger: #dc2626;
+      --c-danger-bg: #fef2f2;
+      --c-success: #16a34a;
+      --c-success-bg: #f0fdf4;
+      --c-audio: #7c3aed;
+      --c-audio-soft: #f5f3ff;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --dock-width: 316px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scroll margin for sticky nav */
+    [id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topnav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--c-0050), var(--c-00685l));
+      flex-shrink: 0;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    /* Voice Guide Launch Button */
+    .btn-voice-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: linear-gradient(135deg, #6d28d9, #2563eb);
+      color: #ffffff;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.28);
+      transition: transform 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+    .btn-voice-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.36);
+    }
+    .btn-voice-nav.playing {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+    }
+
+    .btn-voice-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-voice-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.45);
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    /* Main Wrapper: Shifts cleanly left on desktop when right voice panel opens so ZERO content is covered */
+    .page-wrapper {
+      transition: padding-right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 1080px) {
+      body.tour-open .page-wrapper {
+        padding-right: calc(var(--dock-width) + 24px);
+      }
+      body.tour-open .topnav-inner {
+        max-width: 100%;
+      }
+    }
+    @media (max-width: 1079px) {
+      body.tour-open {
+        padding-bottom: 245px;
+      }
+    }
+
+    /* Active Guided Section & Sub-element Highlight */
+    .tour-active {
+      outline: 2px solid rgba(124, 58, 237, 0.45) !important;
+      box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.1), 0 12px 32px rgba(15, 23, 42, 0.09) !important;
+      position: relative;
+      transition: box-shadow 0.25s ease, outline 0.25s ease;
+    }
+    .tour-badge {
+      display: none;
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+      z-index: 10;
+    }
+    .tour-active > .tour-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Fine-grained Sub-element Sync Focus */
+    .sub-focus {
+      outline: 3px solid #7c3aed !important;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.18) !important;
+      position: relative;
+      z-index: 4;
+      transition: all 0.25s ease;
+    }
+    tr.sub-focus {
+      background: #f3e8ff !important;
+      outline: 2px solid #7c3aed !important;
+      outline-offset: -2px;
+      box-shadow: inset 4px 0 0 #7c3aed !important;
+    }
+    tr.sub-focus td {
+      background: #f3e8ff !important;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f3a4a 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 34px 34px 30px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      position: relative;
+      overflow: visible;
+      margin-bottom: 24px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 2.7vw, 2.2rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 840px;
+      font-size: 0.96rem;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero-voice-hint {
+      margin-top: 20px;
+      font-size: 0.83rem;
+      color: #94a3b8;
+    }
+    .hero-meta {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+    .hero-meta strong { color: #ffffff; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+      border-radius: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--border);
+    }
+    .kpi-card.c-taiex { border-top-color: var(--c-taiex); }
+    .kpi-card.c-0050 { border-top-color: var(--c-0050); }
+    .kpi-card.c-00631l { border-top-color: var(--c-00631l); }
+    .kpi-card.c-00685l { border-top-color: var(--c-00685l); }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      letter-spacing: 0.02em;
+      margin-bottom: 5px;
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .kpi-sub {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Section Card */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 1.26rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .section-desc {
+      margin: 6px 0 0;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+    .sec-speak-btn {
+      border: 1px solid #ddd6fe;
+      background: #f5f3ff;
+      color: #6d28d9;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .sec-speak-btn:hover {
+      background: #ede9fe;
+      border-color: #c4b5fd;
+    }
+
+    /* Timeline Strip */
+    .timeline-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .tl-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 92px;
+      align-items: center;
+      gap: 12px;
+    }
+    .tl-name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .tl-track {
+      height: 22px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .tl-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .tl-waves {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: right;
+    }
+    .tl-axis {
+      display: grid;
+      grid-template-columns: 160px 1fr 92px;
+      gap: 12px;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+    }
+    .tl-ticks {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    /* Controls / Pills */
+    .btn-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .btn-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Chart Container */
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      border-radius: 12px;
+    }
+    .chart-note {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 12px 15px;
+      border-radius: 10px;
+      border-left: 4px solid var(--c-0050);
+    }
+    .blindspot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .blindspot-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      color: #78350f;
+    }
+    .blindspot-box strong {
+      display: block;
+      color: #92400e;
+      margin-bottom: 4px;
+      font-size: 0.89rem;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 720px;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 13px;
+      font-size: 0.81rem;
+      line-height: 1.4;
+    }
+    td {
+      padding: 12px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:hover { background: #f1f5f9; }
+    tr.row-ongoing { background: #fffbeb !important; }
+    .event-title {
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .sub-note {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-subtle);
+      margin-top: 3px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .pill-fast { background: var(--c-success-bg); color: var(--c-success); border: 1px solid #bbf7d0; }
+    .pill-slow { background: var(--c-danger-bg); color: var(--c-danger); border: 1px solid #fecaca; }
+    .pill-na { background: var(--surface-alt); color: var(--text-subtle); border: 1px solid var(--border); }
+    .pill-live { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .pill-drop { background: #fee2e2; color: #b91c1c; font-weight: 800; }
+
+    /* Insights Grid */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .insight-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #ffffff;
+    }
+    .insight-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .insight-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .insight-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Pros & Cons Cards */
+    .etf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .etf-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .etf-card-head {
+      padding: 15px 16px;
+      color: #ffffff;
+    }
+    .etf-card-head.h-0050 { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+    .etf-card-head.h-00631l { background: linear-gradient(135deg, #b45309, #d97706); }
+    .etf-card-head.h-00685l { background: linear-gradient(135deg, #047857, #059669); }
+    .etf-card-head h3 { margin: 0; font-size: 1.04rem; }
+    .etf-card-head span { font-size: 0.79rem; opacity: 0.9; }
+    .etf-card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    .pc-label {
+      font-weight: 800;
+      font-size: 0.81rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pc-list {
+      margin: 0;
+      padding-left: 17px;
+      color: var(--text-muted);
+    }
+    .pc-list li { margin-bottom: 4px; }
+    .etf-verdict {
+      margin-top: auto;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-size: 0.81rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Interactive Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .sim-controls {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .control-group { margin-bottom: 16px; }
+    .control-group:last-child { margin-bottom: 0; }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--c-0050);
+      cursor: pointer;
+    }
+    .preset-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .preset-btn.active {
+      border-color: var(--c-0050);
+      background: var(--c-0050-bg);
+      color: #1e40af;
+    }
+    .preset-btn small {
+      display: block;
+      font-weight: 500;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      border-radius: 14px;
+    }
+    .sim-metric {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #ffffff;
+    }
+    .sim-metric .m-title {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+    }
+    .sim-metric .m-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sim-metric .m-sub {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .sim-callout {
+      grid-column: 1 / -1;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.85rem;
+      color: #1e3a8a;
+    }
+
+    /* Playbook */
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .play-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #ffffff;
+    }
+    .play-card.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .play-card h3 {
+      margin: 0 0 9px;
+      font-size: 1rem;
+    }
+    .play-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .play-card li { margin-bottom: 6px; }
+    .play-card strong { color: var(--text); }
+
+    .guide-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-radius: 14px;
+    }
+    .guide-box {
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 0.84rem;
+      border: 1px solid var(--border);
+    }
+    .guide-box strong { display: block; font-size: 0.92rem; margin-bottom: 4px; }
+
+    /* Case Study (Section 8) */
+    .case-banner {
+      background: linear-gradient(135deg, #065f46 0%, #047857 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .case-banner h3 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+    }
+    .case-banner p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #d1fae5;
+      max-width: 700px;
+    }
+    .case-kpi {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px 15px;
+      text-align: center;
+      min-width: 160px;
+    }
+    .case-kpi span { font-size: 0.75rem; color: #d1fae5; display: block; }
+    .case-kpi strong { font-size: 1.28rem; color: #ffffff; }
+
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .cycle-step {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cycle-step.s-drop { border-top: 4px solid var(--c-danger); background: #fffafa; }
+    .cycle-step.s-act { border-top: 4px solid var(--c-audio); background: #faf5ff; }
+    .cycle-step.s-win { border-top: 4px solid var(--c-success); background: #f0fdf4; }
+    .cycle-step.s-init { border-top: 4px solid var(--c-0050); }
+    .cycle-tag {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--text-subtle);
+    }
+    .cycle-step h4 {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .cycle-num {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cycle-desc {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .vs-box {
+      margin-top: auto;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.05);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .breakdown-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #7c3aed;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: -4px 0 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .breakdown-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: #5b21b6;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .bd-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .bd-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      font-weight: 700;
+    }
+    .bd-item strong {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .bd-note {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      margin: 0;
+    }
+    @media (max-width: 760px) {
+      .breakdown-grid { grid-template-columns: 1fr; }
+    }
+
+    .pros-cons-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .pc-panel {
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .pc-panel.pros { background: #f0fdf4; border-color: #bbf7d0; }
+    .pc-panel.cons { background: #fef2f2; border-color: #fecaca; }
+    .pc-panel h3 { margin: 0 0 9px; font-size: 0.98rem; }
+    .pc-panel ul { margin: 0; padding-left: 18px; font-size: 0.85rem; color: var(--text-muted); }
+    .pc-panel li { margin-bottom: 6px; }
+    .pc-panel strong { color: var(--text); }
+
+    /* ================= RIGHT-SIDE NON-OVERLAPPING AUDIO DOCK ================= */
+    .audio-dock {
+      position: fixed;
+      top: 70px;
+      right: 14px;
+      width: var(--dock-width);
+      max-height: calc(100vh - 86px);
+      display: flex;
+      flex-direction: column;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+      z-index: 90;
+      transform: translateX(calc(100% + 28px));
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .audio-dock.visible {
+      transform: translateX(0);
+    }
+    .dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .dock-heading {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .dock-close {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dock-close:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .dock-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dock-step-badge {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #ffffff;
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .dock-cue-count {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .dock-step-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .dock-caption {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-height: 78px;
+      margin-bottom: 10px;
+    }
+    .dock-progress {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .dock-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #a78bfa, #38bdf8, #34d399);
+      transition: width 0.3s ease;
+    }
+
+    .dock-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .dock-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-align: center;
+    }
+    .dock-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .dock-btn.primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+    .dock-btn.primary:hover { background: #1d4ed8; }
+
+    .dock-chapters-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    .dock-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      padding-right: 2px;
+      flex: 1;
+    }
+    .dock-chap-item {
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .dock-chap-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .dock-chap-item.active {
+      background: rgba(124, 58, 237, 0.28);
+      border-color: rgba(167, 139, 250, 0.55);
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .chap-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+    .dock-chap-item.active .chap-num {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive adjustments when right panel is open on medium laptops */
+    @media (min-width: 1080px) and (max-width: 1380px) {
+      body.tour-open .kpi-grid,
+      body.tour-open .cycle-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      body.tour-open .insights-grid,
+      body.tour-open .etf-grid,
+      body.tour-open .guide-strip {
+        grid-template-columns: 1fr;
+      }
+      body.tour-open .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tablet & Mobile: Dock converts to compact bottom sheet with body padding so content stays visible */
+    @media (max-width: 1079px) {
+      .audio-dock {
+        top: auto;
+        bottom: 10px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-height: 225px;
+        padding: 12px 14px;
+        transform: translateY(130%);
+      }
+      .audio-dock.visible {
+        transform: translateY(0);
+      }
+      .dock-chapters-label, .dock-chapters {
+        display: none;
+      }
+      .dock-caption {
+        min-height: 46px;
+        font-size: 0.82rem;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .dock-controls {
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .insights-grid, .etf-grid, .guide-strip { grid-template-columns: 1fr; }
+      .sim-grid, .playbook-grid, .blindspot-grid, .pros-cons-2col { grid-template-columns: 1fr; }
+      .cycle-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 18px; }
+      .section { padding: 18px 14px; }
+      .kpi-grid, .cycle-grid { grid-template-columns: 1fr; }
+      .tl-row, .tl-axis { grid-template-columns: 118px 1fr 72px; gap: 8px; }
+      .sim-results { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topnav, .btn-group, .sim-controls, .audio-dock, .btn-voice-hero, .sec-speak-btn, .tour-badge { display: none !important; }
+      body, .page-wrapper { background: #ffffff; padding: 0 !important; }
+      .section, .kpi-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>台股大盤 vs 0050 / 00631L / 00685L 全解析</span>
+      </div>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#timeline">上市軸</a>
+          <a href="#chart">圖表</a>
+          <a href="#table">股災明細</a>
+          <a href="#insights">關鍵發現</a>
+          <a href="#specs">優缺點</a>
+          <a href="#simulator">試算器</a>
+          <a href="#playbook">心法</a>
+          <a href="#case-study">100萬範例</a>
+        </div>
+        <button class="btn-voice-nav" id="navVoiceBtn" onclick="toggleVoiceTour()">
+          <span>🎙️</span>
+          <span id="navVoiceText">語音導讀</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <main class="container">
+      <!-- Hero -->
+      <header class="hero" id="sec-hero">
+        <span class="tour-badge">🎙️ 正在導讀：1 / 9 總覽</span>
+        <div class="hero-badge">📊 統計區間：2003/06/30（0050 掛牌日）→ 2026/12/26（近 23.5 年）</div>
+        <h1>台股歷次股災「谷底爬回前高」統計分析與 100 萬實戰攻略</h1>
+        <p>
+          以 <strong>元大台灣50（0050）</strong>掛牌為共同起點，完整追蹤過去 23.5 年台股 <strong>9 次重大修正</strong>（8 次完整修復＋1 次進行中），同步對照
+          <strong>台灣加權指數（TAIEX）</strong>、<strong>元大台灣50正2（00631L）</strong> 與 <strong>群益臺灣加權正2（00685L）</strong> 的復原速度、波動耗損，並附上 <strong>100 萬元長期有效投資範例</strong>。
+        </p>
+        <div class="hero-actions">
+          <button class="btn-voice-hero" id="heroVoiceBtn" onclick="startVoiceTour(0)">
+            <span class="pulse-dot"></span>
+            <span>🎙️ 啟動語音導讀（右側顯示控制台・畫面同步捲動）</span>
+          </button>
+          <span class="hero-voice-hint">講到哪一段畫面就會自動對準高亮，不遮住內文</span>
+        </div>
+        <div class="hero-meta">
+          <div><strong>最新收盤基準：</strong>2026/12/24（加權 38,040.02 點，12/25 休市）</div>
+          <div><strong>天數口徑：</strong>谷底收盤日 → 首次收盤突破前波高點之<strong>日曆天數</strong></div>
+          <div><strong>價格口徑：</strong>0050 含息還原（含 2025 1拆4）；正2 還原 2026 最新分割；加權為不含息點數</div>
+        </div>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card c-taiex" id="kpi-taiex">
+          <div class="kpi-label">台股加權指數（不含息）</div>
+          <div class="kpi-value">最長 2,346 天</div>
+          <div class="kpi-sub">2008 金融海嘯最長修復紀錄（約 6.4 年）。未計入除息點數，容易低估長期含息復原力。</div>
+        </div>
+        <div class="kpi-card c-0050" id="kpi-0050">
+          <div class="kpi-label">0050 元大台灣50（含息）</div>
+          <div class="kpi-value">中位數約 425 天</div>
+          <div class="kpi-sub">2003 掛牌至今 8 波谷底回前高中位數（約 1.2 年）；2008 海嘯谷底含息回前高僅約 2.1 年，遠勝大盤點數。</div>
+        </div>
+        <div class="kpi-card c-00631l" id="kpi-00631l">
+          <div class="kpi-label">00631L 台灣50正2</div>
+          <div class="kpi-value">109～457 天</div>
+          <div class="kpi-sub">2020 與 2022 均比 0050 更快創高；但 2024–2025 雙重股災（156天）與 2026 劇震暴露波動耗損風險。</div>
+        </div>
+        <div class="kpi-card c-00685l" id="kpi-00685l">
+          <div class="kpi-label">00685L 加權正2</div>
+          <div class="kpi-value">0.48% 最低費率</div>
+          <div class="kpi-sub">總內扣費不到 00631L（1.16%）的一半；2026/07 完成 1 拆 24，長抱追蹤效率與分散度居冠。</div>
+        </div>
+      </section>
+
+      <!-- Section 1: Listing Timeline -->
+      <section class="section" id="timeline">
+        <span class="tour-badge">🎙️ 正在導讀：2 / 9 上市時間軸</span>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-num">1</span>各標的上市時間與實戰樣本涵蓋範圍</h2>
+            <p class="section-desc">以 2003/06/30（0050 掛牌日）為共同起點，涵蓋 2004、2008、2011 等關鍵空頭；正 2 則於實際掛牌後切入實盤對比，不以假設回測混淆真實交易數據。</p>
+          </div>
+          <button class="sec-speak-btn" onclick="startVoiceTour(1)">🔊 朗讀本節</button>
+        </div>
+        <div class="timeline-box" id="timeline-bars">
+          <div class="tl-axis">
+            <div>標的名稱</div>
+            <div class="tl-ticks">
+              <span>2003</span><span>2008</span><span>2011</span><span>2015</span><span>2018</span><span>2022</span><span>2026/12</span>
+            </div>
+            <div style="text-align:right;">涵蓋股災</div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-name"><span class="swatch" style="background:var(--c-taiex)"></span>台股加權 TAIEX</div>
+            <div class="tl-track">
+              <div class="tl-bar" style="left:0%; width:100%; background:var(--c-taiex);">2003/06/30 起完整對照（基準）</div>
+            </div>
+            <div class="tl-waves">全部 9 波</div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-name"><span class="swatch" style="background:var(--c-0050)"></span>0050 元大台灣50</div>
+            <div class="tl-track">
+              <div class="tl-bar" style="left:0%; width:100%; background:var(--c-0050);">2003/06/30 掛牌（23.5 年完整紀錄）</div>
+            </div>
+            <div class="tl-waves">全部 9 波</div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-name"><span class="swatch" style="background:var(--c-00631l)"></span>00631L 台灣50正2</div>
+            <div class="tl-track">
+              <div class="tl-bar" style="left:48.3%; width:51.7%; background:var(--c-00631l);">2014/10/31 掛牌（12.2 年）</div>
+            </div>
+            <div class="tl-waves">近 6 波</div>
+          </div>
+
+          <div class="tl-row">
+            <div class="tl-name"><span class="swatch" style="background:var(--c-00685l)"></span>00685L 加權正2</div>
+            <div class="tl-track">
+              <div class="tl-bar" style="left:58.5%; width:41.5%; background:var(--c-00685l);">2017/03/30 掛牌（9.7 年）</div>
+            </div>
+            <div class="tl-waves">近 5 波</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Bar Chart -->
+      <section class="section" id="chart">
+        <span class="tour-badge">🎙️ 正在導讀：3 / 9 復原天數圖表</span>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-num">2</span>歷次股災「谷底爬回前高天數」視覺對照</h2>
+            <p class="section-desc">長條越短代表從谷底爬回前高的速度越快。可切換「全部 8 次完整股災」或聚焦「2018–2025 三檔同台期」放大細節。</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="sec-speak-btn" onclick="startVoiceTour(2)">🔊 朗讀本節</button>
+            <div class="btn-group" role="tablist">
+              <button class="btn-tab active" id="btnAll" onclick="setChartMode('all')">全部完整股災 (2004–2025)</button>
+              <button class="btn-tab" id="btnCommon" onclick="setChartMode('common')">三檔同台期 (2018–2025)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--c-taiex)"></span>加權指數（不含息）</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--c-0050)"></span>0050（含息還原）</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--c-00631l)"></span>00631L（台灣50正2）</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--c-00685l)"></span>00685L（加權正2）</span>
+        </div>
+
+        <div class="chart-wrap" id="svgChartHost"></div>
+
+        <div class="chart-note">
+          <strong>判讀提醒：</strong>2008 年金融海嘯因不含息加權指數耗時達 2,346 天，在「全部完整股災」視圖會壓縮近期波段比例；切換至<strong>「三檔同台期 (2018–2025)」</strong>即可清楚看出 2020/2022 正 2 超車 0050，以及 2024–2025 正 2 反被拖慢 25 天的轉折。（註：區間估計值於圖表取中位數繪製，精確區間請參見第 3 節明細表。）
+        </div>
+      </section>
+
+      <!-- Section 3: Full Data Table -->
+      <section class="section" id="table">
+        <span class="tour-badge">🎙️ 正在導讀：4 / 9 歷次股災明細</span>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-num">3</span>2003/06/30–2026/12/26 歷次股災完整統計明細表</h2>
+            <p class="section-desc">統整 0050 上市以來 9 次重要修正事件之大盤最大回撤、谷底爬回前高日曆天數與關鍵觀察。</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="sec-speak-btn" onclick="startVoiceTour(3)">🔊 朗讀本節</button>
+            <div class="btn-group">
+              <button class="btn-tab active" id="tblAll" onclick="filterTable('all')">顯示全部 9 波</button>
+              <button class="btn-tab" id="tblCommon" onclick="filterTable('common')">僅看三檔同台 (2018 起)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="crashTableWrap">
+          <table id="crashTable">
+            <thead>
+              <tr>
+                <th style="width:17%;">股災／修正事件</th>
+                <th style="width:19%;">台股前高 → 谷底<br>(最大跌幅)</th>
+                <th style="width:16%;">加權指數（不含息）<br>谷底回前高天數</th>
+                <th style="width:16%;">0050（含息還原）<br>谷底回前高天數</th>
+                <th style="width:16%;">00631L（台灣50正2）<br>谷底回前高天數</th>
+                <th style="width:16%;">00685L（加權正2）<br>谷底回前高天數</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-group="early" id="row-2004">
+                <td>
+                  <span class="event-title">① 2004 兩顆子彈與宏觀調控</span>
+                  <span class="sub-note">0050 上市首場大考</span>
+                </td>
+                <td>2004/03 (7,135) → 2004/08 (5,255)<br><span class="pill pill-drop">約 -26%</span></td>
+                <td><strong>約 630 天</strong><span class="sub-note">約 1.7 年（2006/04 突破）</span></td>
+                <td><strong>約 450～500 天</strong><span class="sub-note">約 1.3 年，含息明顯領先大盤</span></td>
+                <td><span class="pill pill-na">尚未上市</span></td>
+                <td><span class="pill pill-na">尚未上市</span></td>
+              </tr>
+              <tr data-group="early" id="row-2008">
+                <td>
+                  <span class="event-title">② 2008 全球金融海嘯</span>
+                  <span class="sub-note">本世紀最深系統性崩盤</span>
+                </td>
+                <td>2007/10/29 (收盤 9,810) → 2008/11/20 (收盤 4,090)<br><span class="pill pill-drop">-58.31% (收盤)</span><span class="sub-note">盤中極值 9,859 → 3,955 (-59.9%)</span></td>
+                <td><strong>2,346 天</strong><span class="sub-note">約 6.4 年（2015/04/24 才回前高）</span></td>
+                <td><strong>約 750～800 天</strong><span class="sub-note">約 2.1 年（MDD -55.8%；高點起算約 3.3 年回本）</span><span class="pill pill-fast">比不含息快逾 4 年</span></td>
+                <td><span class="pill pill-na">尚未上市</span></td>
+                <td><span class="pill pill-na">尚未上市</span></td>
+              </tr>
+              <tr data-group="early" id="row-2011">
+                <td>
+                  <span class="event-title">③ 2011 歐債危機與美債降評</span>
+                  <span class="sub-note">疊加 2012 證所稅震盪</span>
+                </td>
+                <td>2011/02 (9,220) → 2011/12 (6,609)<br><span class="pill pill-drop">約 -28%</span></td>
+                <td><strong>約 880～900 天</strong><span class="sub-note">約 2.4 年（2014 上半年收復）</span></td>
+                <td><strong>約 510～560 天</strong><span class="sub-note">約 1.5 年（2013 上半年含息搶先創高）</span><span class="pill pill-fast">股息顯著加速</span></td>
+                <td><span class="pill pill-na">尚未上市</span></td>
+                <td><span class="pill pill-na">尚未上市</span></td>
+              </tr>
+              <tr data-group="early" id="row-2015">
+                <td>
+                  <span class="event-title">④ 2015 陸股熔斷與全球賣壓</span>
+                  <span class="sub-note">00631L 首度參戰</span>
+                </td>
+                <td>2015/04/27 (收盤 9,973) → 2015/08/24 (收盤 7,410)<br><span class="pill pill-drop">-25.70% (收盤)</span><span class="sub-note">盤中極值 10,014 → 7,203 (-28.1%)</span></td>
+                <td><strong>約 625 天</strong><span class="sub-note">約 1.7 年（2017/05 重返萬點）</span></td>
+                <td><strong>約 350～400 天</strong><span class="sub-note">2016 下半年收復</span></td>
+                <td><strong>約 350～420 天</strong><span class="sub-note">雖跌逾 4 成，但靠逆價差與多頭快速追上</span></td>
+                <td><span class="pill pill-na">尚未上市</span></td>
+              </tr>
+              <tr data-group="common" id="row-2018">
+                <td>
+                  <span class="event-title">⑤ 2018 美中貿易戰</span>
+                  <span class="sub-note">00685L 加入，三檔首度同台</span>
+                </td>
+                <td>2018/01 (11,270) → 2018/10～2019/01<br><span class="pill pill-drop">約 -17%</span></td>
+                <td><strong>約 280～350 天</strong><span class="sub-note">2019/10 突破前高</span></td>
+                <td><strong>約 200～260 天</strong><span class="sub-note">含息快於不含息大盤</span></td>
+                <td><strong>約 210～280 天</strong><span class="sub-note">2019 下半年收復</span></td>
+                <td><strong>約 210～280 天</strong><span class="sub-note">與 00631L 高度同步</span></td>
+              </tr>
+              <tr data-group="common" id="row-2020">
+                <td>
+                  <span class="event-title">⑥ 2020 COVID-19 急殺</span>
+                  <span class="sub-note">極致 V 型反轉教材</span>
+                </td>
+                <td>2020/01/14 → 2020/03/19<br><span class="pill pill-drop">-28.72%</span></td>
+                <td><strong>約 113～116 天</strong><span class="sub-note">2020/07 上中旬收復</span></td>
+                <td><strong>116 天</strong><span class="sub-note">2020/07/13 收復（MDD -28.2%）</span></td>
+                <td><strong>109 天</strong><span class="sub-note">2020/07/06 收復（MDD -52.1%）</span><span class="pill pill-fast">比 0050 早 7 天</span></td>
+                <td><strong>約 109～115 天</strong><span class="sub-note">7 月上旬收復，緊貼 00631L</span><span class="pill pill-fast">V 轉正複利</span></td>
+              </tr>
+              <tr data-group="common" id="row-2022">
+                <td>
+                  <span class="event-title">⑦ 2022 聯準會暴力升息空頭</span>
+                  <span class="sub-note">長空頭＋AI 單邊反彈</span>
+                </td>
+                <td>2022/01/05 → 2022/10/25<br><span class="pill pill-drop">約 -32%</span></td>
+                <td><strong>478 天</strong><span class="sub-note">2024/02/15 突破 18,619</span></td>
+                <td><strong>478 天</strong><span class="sub-note">2024/02/15 收復（MDD -33.8%）</span></td>
+                <td><strong>457 天</strong><span class="sub-note">2024/01/25 收復（MDD -51.3%）</span><span class="pill pill-fast">比 0050 早 21 天</span></td>
+                <td><strong>約 430～460 天</strong><span class="sub-note">2022 全年僅跌 -33.63%，較 00631L 抗跌近 3%</span><span class="pill pill-fast">低費率更抗跌</span></td>
+              </tr>
+              <tr data-group="common" id="row-2024">
+                <td>
+                  <span class="event-title">⑧ 2024/07～2025/04 雙重股災</span>
+                  <span class="sub-note">日圓套利平倉＋對等關稅重擊</span>
+                </td>
+                <td>2024/07/11 (24,416) → 2025/04/09<br><span class="pill pill-drop">約 -29%</span></td>
+                <td><strong>131 天</strong><span class="sub-note">2025/08/18 盤中突破 24,416</span></td>
+                <td><strong>約 125～135 天</strong><span class="sub-note">2025/08 中旬收復（MDD -27.5%）</span></td>
+                <td><strong>156 天</strong><span class="sub-note">2025/09/12 收復（MDD -55.14% 歷史最深）</span><span class="pill pill-slow">比大盤慢 25 天</span></td>
+                <td><strong>約 150～156 天</strong><span class="sub-note">受雙重回檔波動耗損，靠低費率略優 00631L</span><span class="pill pill-slow">波動耗損顯現</span></td>
+              </tr>
+              <tr data-group="common" class="row-ongoing" id="row-2026">
+                <td>
+                  <span class="event-title">⑨ 2026/10～12 高檔 AI 估值劇震</span>
+                  <span class="pill pill-live">進行中（截至 12/24）</span>
+                </td>
+                <td>2026/10/06 (~49,822) → 11/20 (36,033)<br><span class="pill pill-drop">約 -27.7%</span></td>
+                <td><strong>尚未回到前高</strong><span class="sub-note">12/24 收 38,040.02 點，季線與年線下打底</span></td>
+                <td><strong>尚未回到前高</strong><span class="sub-note">10/06–11/25 回檔約 -22.5%～-27.5%</span></td>
+                <td><strong>尚未回到前高</strong><span class="sub-note">回檔達 -43.2%（需漲 +76.2% 回本）；高檔震盪導致今年以來漲幅反落後 0050</span><span class="pill pill-slow">震盪耗損活教材</span></td>
+                <td><strong>尚未回到前高</strong><span class="sub-note">同受大區間來回劇震影響，回檔逾 4 成</span><span class="pill pill-slow">震盪耗損活教材</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2 Essential Practical Blind Spots -->
+        <div class="blindspot-grid">
+          <div class="blindspot-box" id="blindspot-1">
+            <strong>⚠️ 實戰必補盲點 1：「谷底回前高」≠「高點套牢總天數」</strong>
+            表內天數係自「谷底」起算的反彈修復期；若不幸買在最高點，還須加上前段下跌期。例如 2022 空頭 00631L 谷底回前高為 457 天，但從 2022/01/17 自身前高起算其實完整套牢了 <strong>738 天（逾 2 年）</strong>；2008 海嘯 0050 谷底算 2.1 年，高點起算約 <strong>3.3 年</strong>。規劃資金期限時務必預留「下跌＋反彈」雙倍緩衝。
+          </div>
+          <div class="blindspot-box" id="blindspot-2">
+            <strong>⚠️ 實戰必補盲點 2：逆價差紅利非永久保證＋槓桿交易門檻</strong>
+            正 2 過去能跑贏 2 倍的「期貨除息逆價差」，高度仰賴台股 3.5%～4.5% 的高現金殖利率；若未來台股因高估值使殖利率長期縮至 2% 以下，逆價差紅利將會縮小。此外，買進 00631L／00685L 前須先具備信用交易（或期貨／權證）資格並簽署風險預告書，非一般證券戶開戶即可直接下單。
+          </div>
+        </div>
+
+        <div class="chart-note">
+          <strong>資料口徑說明：</strong>① 2020、2022、2024–2025 之 0050 與 00631L 天數為確切含息還原收盤日曆天數；② 2004、2011 早期還原價及 00685L 各次精確創高日依公開歷史回測與年度報酬差異整理為區間；③ 2026/12/25 為台灣行憲紀念日休市，故最新收盤資料基準為 2026/12/24。
+        </div>
+      </section>
+
+      <!-- Section 4: Key Insights -->
+      <section class="section" id="insights">
+        <span class="tour-badge">🎙️ 正在導讀：5 / 9 三大關鍵發現</span>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-num">4</span>23.5 年數據背後最反直覺的 3 大發現</h2>
+          </div>
+          <button class="sec-speak-btn" onclick="startVoiceTour(4)">🔊 朗讀本節</button>
+        </div>
+        <div class="insights-grid">
+          <article class="insight-card" id="insight-1">
+            <span class="insight-tag" style="background:var(--c-0050-bg); color:var(--c-0050);">發現一｜2003–2015 早期警示</span>
+            <h3>只看「不含息加權指數」，會嚴重誤判台股復原力</h3>
+            <p>
+              2008 年金融海嘯後，加權指數點數足足等了 <strong>6.4 年（2,346 天）</strong> 才解套；2011 歐債危機也等了 <strong>2.4 年</strong>。但實際持有 0050 並將股息再投入的投資人，2008 谷底僅約 <strong>2.1 年</strong>、2011 僅約 <strong>1.5 年</strong>就重返前高。台股殖利率是漫長空頭中最被低估的復原加速器。
+            </p>
+          </article>
+
+          <article class="insight-card" id="insight-2">
+            <span class="insight-tag" style="background:var(--c-00685l-bg); color:var(--c-00685l);">發現二｜2020 &amp; 2022 逆轉勝</span>
+            <h3>正 2 跌逾 50%，為何反而比 0050 更快爬回前高？</h3>
+            <p>
+              純數學上跌 50% 得漲 100% 才能回本，但 2020（109 天 vs 116 天）與 2022（457 天 vs 478 天）正 2 皆超車 0050。關鍵在兩大台股紅利：<strong>① 期貨除息逆價差</strong>（把兩倍部位股息免稅自動滾入淨值）與 <strong>② 單邊趨勢正複利</strong>（每日重設 2 倍曝險在連續多頭中自動越漲加碼越多）。
+            </p>
+          </article>
+
+          <article class="insight-card" id="insight-3">
+            <span class="insight-tag" style="background:var(--c-danger-bg); color:var(--c-danger);">發現三｜2025–2026 風險警鐘</span>
+            <h3>「雙重急殺＋高檔洗盤」是正 2 最致命的罩門</h3>
+            <p>
+              當市場不再走單邊 V 轉，而是像 2024/08＋2025/04 接連重摔（00631L 寫下 -55.14% 歷史最深回撤，慢大盤 25 天才回本），或像 2026 下半年多次單日劇烈來回震盪時，<strong>波動耗損（Beta Slippage）</strong>會讓正 2 報酬嚴重失真，甚至出現年度漲幅反輸原型 0050 的罕見現象。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Specs & Pros/Cons -->
+      <section class="section" id="specs">
+        <span class="tour-badge">🎙️ 正在導讀：6 / 9 規格與優缺點</span>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-num">5</span>三檔 ETF 規格比較與優缺點深度剖析（2026 年底最新）</h2>
+            <p class="section-desc">2025～2026 年三檔 ETF 陸續完成股票分割，門檻大幅降低，選擇關鍵回歸「費用率、追蹤結構、流動性與波動容忍度」。</p>
+          </div>
+          <button class="sec-speak-btn" onclick="startVoiceTour(5)">🔊 朗讀本節</button>
+        </div>
+
+        <div class="table-wrap" id="specs-table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:19%;">比較維度</th>
+                <th style="width:27%; background:#1e3a8a;">0050 元大台灣50</th>
+                <th style="width:27%; background:#92400e;">00631L 元大台灣50正2</th>
+                <th style="width:27%; background:#065f46;">00685L 群益臺灣加權正2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>上市日期</strong></td>
+                <td>2003/06/30（23.5 年）</td>
+                <td>2014/10/31（12.2 年）</td>
+                <td>2017/03/30（9.7 年）</td>
+              </tr>
+              <tr>
+                <td><strong>追蹤標的</strong></td>
+                <td>臺灣50指數（市值前 50 大）</td>
+                <td>臺灣50指數「單日正向 2 倍」</td>
+                <td>台股加權指數「單日正向 2 倍」</td>
+              </tr>
+              <tr>
+                <td><strong>核心持倉結構</strong></td>
+                <td>50 檔權值股現股（台積電權重近 6 成）</td>
+                <td>台指期貨約 161%＋台積電現貨約 39%</td>
+                <td>以台指期貨為主（涵蓋全市場類股輪動）</td>
+              </tr>
+              <tr>
+                <td><strong>2025–2026 分割</strong></td>
+                <td><strong>2025/06 完成 1 拆 4</strong></td>
+                <td><strong>2026/03/31 完成 1 拆 22</strong></td>
+                <td><strong>2026/07/07 完成 1 拆 24</strong>（單價最低）</td>
+              </tr>
+              <tr>
+                <td><strong>最新費用率</strong></td>
+                <td>經理費隨規模降至 <strong>~0.07%～0.10%</strong></td>
+                <td>2025 總內扣約 <strong>1.16%</strong>（同業最高）</td>
+                <td>2025 總內扣約 <strong>0.48%</strong>（正 2 最低）</td>
+              </tr>
+              <tr>
+                <td><strong>流動性與規模</strong></td>
+                <td>規模逾 2.38 兆元，流動性極佳</td>
+                <td>規模逾 2,688 億元，正 2 流動性霸主</td>
+                <td>規模逾 210 億元，分割後量能顯著提升</td>
+              </tr>
+              <tr>
+                <td><strong>配息／交易資格</strong></td>
+                <td>半年配息（計入股利稅／健保）；支援定期定額</td>
+                <td><strong>不配息</strong>（免股利稅）；須開通槓桿資格</td>
+                <td><strong>不配息</strong>（免股利稅）；須開通槓桿資格</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="etf-grid">
+          <div class="etf-card" id="etf-0050">
+            <div class="etf-card-head h-0050">
+              <h3>0050 元大台灣50</h3>
+              <span>國民核心原型 ETF｜穩健底倉首選</span>
+            </div>
+            <div class="etf-card-body">
+              <div>
+                <div class="pc-label" style="color:var(--c-success);">✓ 核心優勢</div>
+                <ul class="pc-list">
+                  <li>費用率大幅調降後極具長期競爭力。</li>
+                  <li>無每日再平衡波動耗損，歷次最大回撤溫和（近年約 -28%～-34%），最容易抱得住。</li>
+                  <li>各大券商全面支援自動定期定額。</li>
+                </ul>
+              </div>
+              <div>
+                <div class="pc-label" style="color:var(--c-danger);">✕ 主要限制</div>
+                <ul class="pc-list">
+                  <li>台積電單一持股權重逼近六成，個股集中風險高。</li>
+                  <li>高所得族群領息有股利所得稅與二代健保成本。</li>
+                </ul>
+              </div>
+              <div class="etf-verdict">🎯 最適合：想安心存股、自動定期定額、不願承受資產腰斬心理壓力的投資人。</div>
+            </div>
+          </div>
+
+          <div class="etf-card" id="etf-00631l">
+            <div class="etf-card-head h-00631l">
+              <h3>00631L 元大台灣50正2</h3>
+              <span>正 2 流動性王者｜拉積盤與波段利器</span>
+            </div>
+            <div class="etf-card-body">
+              <div>
+                <div class="pc-label" style="color:var(--c-success);">✓ 核心優勢</div>
+                <ul class="pc-list">
+                  <li>成交量最大、掛單最深、買賣價差最小，大額資金頻繁進出滑價最低。</li>
+                  <li>配置近四成台積電現貨，在「拉積盤」行情爆發力突出。</li>
+                  <li>1 拆 22 後單價親民，波段操作靈活。</li>
+                </ul>
+              </div>
+              <div>
+                <div class="pc-label" style="color:var(--c-danger);">✕ 主要限制</div>
+                <ul class="pc-list">
+                  <li><strong>總內扣費達 1.16%</strong>，是 00685L 的 2.4 倍，長抱複利侵蝕明顯。</li>
+                  <li>台積電走弱年份（如 2022）跌幅較加權正 2 更深。</li>
+                </ul>
+              </div>
+              <div class="etf-verdict">🎯 最適合：資金部位較大、需要極致流動性做中短線波段或趨勢交易的投資人。</div>
+            </div>
+          </div>
+
+          <div class="etf-card" id="etf-00685l">
+            <div class="etf-card-head h-00685l">
+              <h3>00685L 群益臺灣加權正2</h3>
+              <span>低費率長抱首選｜全市場加權分散</span>
+            </div>
+            <div class="etf-card-body">
+              <div>
+                <div class="pc-label" style="color:var(--c-success);">✓ 核心優勢</div>
+                <ul class="pc-list">
+                  <li><strong>總內扣僅 0.48%</strong> 碾壓同業，長期追蹤效率與年化績效居正 2 之冠。</li>
+                  <li>追蹤全市場加權指數，涵蓋中小型股與類股輪動，分散性優於 00631L。</li>
+                  <li>1 拆 24 後單張門檻最低，最適合精細比例再平衡。</li>
+                </ul>
+              </div>
+              <div>
+                <div class="pc-label" style="color:var(--c-danger);">✕ 主要限制</div>
+                <ul class="pc-list">
+                  <li>規模與即時掛單深度雖已放大，但仍不及 00631L。</li>
+                  <li>盤中急跌或大筆進出時須注意折溢價，務必掛限價單。</li>
+                </ul>
+              </div>
+              <div class="etf-verdict">🎯 最適合：採「50:50 配置法」長期持有正 2、重視低內扣費與全市場分散的投資人。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Interactive Simulator -->
+      <section class="section" id="simulator">
+        <span class="tour-badge">🎙️ 正在導讀：7 / 9 互動壓力測試器</span>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-num">6</span>互動試算：股災跌幅 × 組合曝險壓力測試器</h2>
+            <p class="section-desc">體驗「總曝險思維」與「下跌不對稱數學」：調整大盤股災跌幅與資產配置，觀察回撤深度與回本所需漲幅的變化。</p>
+          </div>
+          <button class="sec-speak-btn" onclick="startVoiceTour(6)">🔊 朗讀本節</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-controls" id="sim-controls-box">
+            <div class="control-group">
+              <div class="control-label">
+                <span>模擬台股大盤波段跌幅</span>
+                <span id="dropVal" style="color:var(--c-danger); font-weight:800;">-30%</span>
+              </div>
+              <input type="range" id="dropRange" min="10" max="60" step="1" value="30" oninput="updateSim()" />
+              <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--text-subtle); margin-top:4px;">
+                <span>-10% 溫和修正</span>
+                <span>-28% 2020/2025/2026級</span>
+                <span>-58% 2008海嘯級</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label"><span>選擇模擬配置方案</span></div>
+              <div class="preset-btns">
+                <button class="preset-btn" data-preset="p100_0050" onclick="selectPreset('p100_0050')">
+                  100% 0050
+                  <small>1.0x 曝險｜經典原型</small>
+                </button>
+                <button class="preset-btn active" data-preset="p50_50" onclick="selectPreset('p50_50')">
+                  50% 00685L + 50% 現金
+                  <small>1.0x 曝險｜50:50 再平衡</small>
+                </button>
+                <button class="preset-btn" data-preset="p80_20" onclick="selectPreset('p80_20')">
+                  80% 0050 + 20% 正2
+                  <small>1.2x 曝險｜穩中求進</small>
+                </button>
+                <button class="preset-btn" data-preset="p100_l2" onclick="selectPreset('p100_l2')">
+                  100% 正2 (滿倉)
+                  <small>2.0x 曝險｜高波動挑戰</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-results" id="sim-results-box">
+            <div class="sim-metric">
+              <div class="m-title">組合初始股市曝險</div>
+              <div class="m-val" id="mExposure">1.00x</div>
+              <div class="m-sub" id="mExposureSub">含 50% 現金防禦緩衝</div>
+            </div>
+            <div class="sim-metric">
+              <div class="m-title">預估組合最大回撤（含波動耗損）</div>
+              <div class="m-val" id="mDrawdown" style="color:var(--c-danger);">-26.5%</div>
+              <div class="m-sub" id="mDrawdownSub">其中正 2 部位約跌 -53.0%</div>
+            </div>
+            <div class="sim-metric">
+              <div class="m-title">總資產回本所需反彈漲幅</div>
+              <div class="m-val" id="mRecover" style="color:var(--c-0050);">+36.0%</div>
+              <div class="m-sub" id="mRecoverSub">對照：若為滿倉正 2 則需 +112.6%</div>
+            </div>
+            <div class="sim-metric">
+              <div class="m-title">建議最低資金停泊期限</div>
+              <div class="m-val" id="mHorizon" style="color:var(--c-00685l);">3～5 年</div>
+              <div class="m-sub" id="mHorizonSub">搭配定期／偏離門檻再平衡</div>
+            </div>
+            <div class="sim-callout" id="simCallout"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Investment Playbook -->
+      <section class="section" id="playbook">
+        <span class="tour-badge">🎙️ 正在導讀：8 / 9 四大投資心法</span>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-num">7</span>實戰投資心法與選股決策指南</h2>
+            <p class="section-desc">工具本身無對錯，決定報酬與心態的是「曝險設計、再平衡紀律與資金期限」。</p>
+          </div>
+          <button class="sec-speak-btn" onclick="startVoiceTour(7)">🔊 朗讀本節</button>
+        </div>
+
+        <div class="playbook-grid">
+          <div class="play-card" id="play-1">
+            <h3>📐 心法一：用「總曝險比例」取代「二選一」</h3>
+            <ul>
+              <li><strong>1.0x 穩健省稅版（50% 00685L ＋ 50% 現金／短債）</strong>：維持與 0050 相同的 1 倍股市曝險，卻多出一半防禦現金；定期或按偏離門檻執行<strong>再平衡</strong>，強迫低買高賣對抗波動耗損。</li>
+              <li><strong>1.2x 溫和增效版（80% 0050 ＋ 20% 00685L）</strong>：在整體回撤僅微幅增加（約多 4～5 個百分點）的前提下，穩定墊高長期總報酬。</li>
+            </ul>
+          </div>
+
+          <div class="play-card danger" id="play-2">
+            <h3>🚨 心法二：兩條絕對不可跨越的風險紅線</h3>
+            <ul>
+              <li><strong>紅線 1｜嚴禁「融資／股票質押」買正 2</strong>：極端空頭（如 2025/04 單日近 -10% 或 2026/11 連續急殺）正 2 單日可跌 -12%～-19%，槓上加槓極易在谷底被斷頭出局。</li>
+              <li><strong>紅線 2｜資金期限必須大於 3～5 年</strong>：2022 空頭 00631L 從高點到再度解套熬了 738 天且資產腰斬，短期要用的頭期款或預備金絕對不可投入正 2。</li>
+            </ul>
+          </div>
+
+          <div class="play-card" id="play-3">
+            <h3>🧭 心法三：分帳管理「配置帳戶」與「波段帳戶」</h3>
+            <ul>
+              <li><strong>長期配置帳戶（不預設停損）</strong>：以 <strong>0050</strong> 或 <strong>00685L＋現金再平衡</strong> 為核心，靠低費率、免稅複利與紀律穿越 -50% 震盪。</li>
+              <li><strong>波段交易帳戶（嚴格風控）</strong>：若想避開高檔大區間耗損，應搭配<strong>均線濾網或波動率（ATR）移動停損／停利</strong>；大資金短中線進出優先用流動性最佳的 <strong>00631L</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="play-card" id="play-4">
+            <h3>🧠 心法四：心理建設比預測谷底更重要</h3>
+            <ul>
+              <li>過去 23.5 年 0050 經歷 8 波逾 20% 空頭，<strong>回測顯示高點起算「續抱不亂砍」的回本中位數（約 469 天）顯著快於恐慌停損再買回（約 597.5 天）</strong>。</li>
+              <li>進場前先問自己：若帳面縮水 30%（0050）或 55%（正 2），生活與睡眠是否不受影響？「抱得住」的部位，才是好部位。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-strip" id="guide-strip">
+          <div class="guide-box" style="background:var(--c-0050-bg); border-color:#bfdbfe;">
+            <strong style="color:#1e40af;">🟦 選 0050（元大台灣50）</strong>
+            追求安心存股、自動定期定額、無波動耗損、承受回撤約 3 成以內。
+          </div>
+          <div class="guide-box" style="background:var(--c-00685l-bg); border-color:#a7f3d0;">
+            <strong style="color:#065f46;">🟩 選 00685L（群益加權正2）</strong>
+            長期配置正 2（如 50:50 法則）、最在意 0.48% 超低內扣費與全市場分散。
+          </div>
+          <div class="guide-box" style="background:var(--c-00631l-bg); border-color:#fde68a;">
+            <strong style="color:#92400e;">🟧 選 00631L（元大台灣50正2）</strong>
+            資金規模大、重視極致流動性與低滑價，用於波段操作或高度看多權值龍頭。
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Concrete 1,000,000 TWD Case Study -->
+      <section class="section" id="case-study">
+        <span class="tour-badge">🎙️ 正在導讀：9 / 9 100萬實戰範例</span>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title"><span class="section-num">8</span>實際範例：運用 100 萬元資金，如何長期且有效獲利？</h2>
+            <p class="section-desc">將前面 23.5 年的統計規律落地成可執行的帳本策略：以最能兼顧「抗跌防禦＋震盪超額獲利」的 <strong>50:50 曝險控制法</strong> 作為示範主軸，並對照兩種替代方案。</p>
+          </div>
+          <button class="sec-speak-btn" onclick="startVoiceTour(8)">🔊 朗讀本節</button>
+        </div>
+
+        <div class="case-banner" id="case-banner">
+          <div>
+            <h3>💰 主推示範方案：50 萬元買 00685L ＋ 50 萬元放高利活存／短債（1.0x 等效曝險）</h3>
+            <p>
+              <strong>建倉方式：</strong>50 萬元分 3～6 個月分批買進 <strong>00685L</strong>（利用 1 拆 24 後低單價與 0.48% 最低內扣，一律掛限價單）；另 50 萬元放年息約 1.5%～2% 的高利活存或短天期定存作為彈藥庫。<br />
+              <strong>再平衡紀律：</strong>每半年（6/30、12/31）檢視一次；若平時任一側偏離超過 ±10%（即 00685L 跌破 40% 或漲破 60%），且距上次調整滿 3 個月，即調回 50:50。
+            </p>
+          </div>
+          <div class="case-kpi">
+            <span>同樣 1.0x 大盤曝險</span>
+            <strong>走完一輪多賺 +12.5 萬</strong>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 12px; font-size:1rem;">📈 實境沙盤演練：當台股遇見「大盤跌 -28% 股災」再爬回前高</h3>
+        <div class="cycle-grid">
+          <div class="cycle-step s-init" id="cycle-1">
+            <span class="cycle-tag">階段 1｜初始建倉</span>
+            <h4>總資金 100 萬元</h4>
+            <div class="cycle-num">50 萬 ＋ 50 萬</div>
+            <p class="cycle-desc">50 萬持有 00685L（2 倍曝險＝100 萬大盤部位）＋ 50 萬防禦現金（0 曝險）。</p>
+            <div class="vs-box">對照 100% 0050：100 萬（1.0x）</div>
+          </div>
+
+          <div class="cycle-step s-drop" id="cycle-2">
+            <span class="cycle-tag">階段 2｜股災重挫 -28%</span>
+            <h4>00685L 跌約 -50%</h4>
+            <div class="cycle-num" style="color:var(--c-danger);">總資產 75 萬元 (-25%)</div>
+            <p class="cycle-desc">00685L 縮水至 <strong>25 萬</strong>，現金仍穩守 <strong>50 萬</strong>。00685L 占比降至 33.3%（跌破 40% 門檻！）。</p>
+            <div class="vs-box">對照 100% 0050：72 萬元 (-28%)</div>
+          </div>
+
+          <div class="cycle-step s-act" id="cycle-3">
+            <span class="cycle-tag">階段 3｜紀律低檔再平衡</span>
+            <h4>現金補進 12.5 萬</h4>
+            <div class="cycle-num" style="color:var(--c-audio);">37.5 萬 ＋ 37.5 萬</div>
+            <p class="cycle-desc">依規則將總資產 75 萬切回 50:50：從現金抽出 <strong>12.5 萬</strong>在谷底加碼買進便宜的 00685L，手中仍留 37.5 萬防線。</p>
+            <div class="vs-box">對照 100% 0050：無現金可加碼</div>
+          </div>
+
+          <div class="cycle-step s-win" id="cycle-4">
+            <span class="cycle-tag">階段 4｜反彈重返前高</span>
+            <h4>00685L 從谷底翻倍 (+100%)</h4>
+            <div class="cycle-num" style="color:var(--c-success);">總資產 112.5 萬 (+12.5%)</div>
+            <p class="cycle-desc">00685L 漲至 <strong>75 萬</strong>＋現金 <strong>37.5 萬</strong>＝112.5 萬（帳面總賺 <strong>12.5 萬</strong>）！占比達 66.7% 觸發高檔再平衡，<strong>賣出減碼 18.75 萬</strong>調回各 <strong>56.25 萬</strong>。</p>
+            <div class="vs-box">對照 100% 0050：剛回到 100 萬 (0%)</div>
+          </div>
+        </div>
+
+        <div class="breakdown-box" id="cycle-breakdown">
+          <h4>💡 一眼看懂：總共只賺 12.5 萬，為什麼再平衡是「賣出 18.75 萬」？</h4>
+          <div class="breakdown-grid">
+            <div class="bd-item">
+              <span>① 00685L 累計投入總成本</span>
+              <strong>50 萬 ＋ 12.5 萬 ＝ 62.5 萬</strong>
+            </div>
+            <div class="bd-item">
+              <span>② 賣出 18.75 萬（減碼 25% 持股）</span>
+              <strong>收回本金 15.625 萬 ＋ 已實現獲利 3.125 萬</strong>
+            </div>
+            <div class="bd-item">
+              <span>③ 續留 56.25 萬（剩餘 75% 持股）</span>
+              <strong>剩餘本金 46.875 萬 ＋ 未實現獲利 9.375 萬</strong>
+            </div>
+          </div>
+          <p class="bd-note">
+            <strong>驗算：</strong>已實現獲利 3.125 萬 ＋ 未實現獲利 9.375 萬 ＝ <strong>總獲利 12.5 萬</strong>（與總資產 112.5 萬－本金 100 萬完全相符）。高檔再平衡的「賣出 18.75 萬」是<strong>連本帶利減碼四分之一部位</strong>，不是純獲利 18.75 萬。<br />
+            <strong>補充說明：</strong>以上為「純價格由谷底一次反彈回前高」之教學演練（未計入 0050 期間股息、現金定存息與手續費／0.1% ETF 證交稅）；實務上若反彈中途冷卻期已滿，在 00685L 漲至 56.25 萬（占比先觸及 60%）時就會提前分批減碼 9.375 萬。
+          </p>
+        </div>
+
+        <h3 style="margin:18px 0 10px; font-size:1rem;">⚖️ 100 萬元三種長期配置方案橫向比較</h3>
+        <div class="table-wrap" id="case-compare-table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:22%;">100 萬配置方案</th>
+                <th style="width:12%;">股市曝險</th>
+                <th style="width:22%;">操作與再平衡機制</th>
+                <th style="width:22%;">股災 -28% 體感表現</th>
+                <th style="width:22%;">最適合哪類投資人</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#ecfdf5;">
+                <td><strong>方案 A（主推示範）</strong><br>50萬 00685L ＋ 50萬現金/短債</td>
+                <td><strong>1.0x</strong></td>
+                <td>每半年或偏離 ±10% 調回 50:50（免股利稅、等效內扣僅 0.24%）</td>
+                <td>回撤約 -25%（比 0050 溫和），且有 50 萬現金在低檔收割反彈紅利</td>
+                <td>能守紀律執行再平衡、想抗波動又想省稅、追求「下跌賺籌碼」者</td>
+              </tr>
+              <tr>
+                <td><strong>方案 B（穩中增效）</strong><br>80萬 0050 ＋ 20萬 00685L</td>
+                <td><strong>1.2x</strong></td>
+                <td>每年底檢視一次，將 0050 領到的股息優先補向落後側並調回 80:20</td>
+                <td>回撤約 -32%～-34%，僅比純 0050 略深，長期多頭年報酬顯著墊高</td>
+                <td>不想留一半現金閒置、喜歡部分領息安全感，又想溫和放大複利者</td>
+              </tr>
+              <tr>
+                <td><strong>方案 C（極致省心）</strong><br>100萬分 12 個月投入 0050</td>
+                <td><strong>1.0x</strong></td>
+                <td>每月約 8.3 萬定期定額買 0050，半年配息全數再投入，無須辦槓桿資格</td>
+                <td>回撤約 -28%，無每日再平衡耗損，靠時間與續抱紀律穿越空頭</td>
+                <td>完全沒時間管盤、不想開槓桿權限、追求零心理摩擦的上班族</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pros-cons-2col">
+          <div class="pc-panel pros" id="case-pros">
+            <h3 style="color:#065f46;">✓ 100 萬「50:50 曝險控制法」的 4 大優勢</h3>
+            <ul>
+              <li><strong>心理防禦力最強：</strong>永遠有一半資產是現金，面對單日千點重挫不會恐慌砍在阿呆谷，也不會因臨時用錢被迫虧損賣股。</li>
+              <li><strong>把「波動耗損」反轉成「再平衡紅利」：</strong>滿倉正 2 最怕震盪洗盤，但 50:50 透過「跌深用現金低買、大漲獲利抽回現金」，反而能從大區間震盪中榨出超額報酬（如上方 +12.5 萬示範）。</li>
+              <li><strong>稅務與費用雙重極致化：</strong>00685L 不配息，避開高所得稅率與二代健保補充保費；00685L 每年內扣僅約 2,400 元（50 萬 × 0.48%，分攤至 100 萬等效 0.24%），而 50 萬現金年息約 7,500～10,000 元，不但完全覆蓋費用還有額外息收。</li>
+              <li><strong>進可攻、退可守：</strong>1 拆 24 後 00685L 單價低，100 萬資金也能精準執行萬元級距的再平衡，不浪費零頭。</li>
+            </ul>
+          </div>
+
+          <div class="pc-panel cons" id="case-cons">
+            <h3 style="color:#991b1b;">✕ 必須正視的 4 個缺點與破解防線</h3>
+            <ul>
+              <li><strong>單邊狂牛市會有「少賺感」：</strong>若台股一路不回頭暴漲，因只有 50 萬在衝且漲破 60% 會被迫減碼，報酬會落後滿倉正 2（解法：認清本策略目標是「用同等風險穩贏 0050」，而非跟滿倉 2 倍比拼）。</li>
+              <li><strong>低檔加碼極度反人性：</strong>當新聞一片悲觀、00685L 帳面腰斬時，要冷靜拿出 12.5 萬現金往火坑補倉並不容易（解法：事前寫好觸發比例表，照表機械化執行）。</li>
+              <li><strong>防範「連跌兩年空頭」過早打光彈藥：</strong>若遇 2008 級連跌 1 年以上空頭，太頻繁補倉會讓現金縮水太快（<strong>破解防線：</strong>規定兩次觸發至少間隔 3 個月，或採「每次只補差額的一半」分批抄底）。</li>
+              <li><strong>交易資格與折溢價細節：</strong>需先開通槓桿 ETF 資格；再平衡買賣有手續費與 0.1% ETF 證交稅，且 00685L 盤口深度不如 00631L，每次調整務必避開開盤前 5 分鐘，於正常盤中掛<strong>限價單</strong>。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        本報告統計截至 2026/12/26（台股最新收盤日 2026/12/24），僅供投資研究與數據理解參考，不構成任何投資買賣建議。<br />
+        槓桿型 ETF 具每日重設機制與波動耗損風險，投資前請詳閱各投信公開說明書並審慎評估自身風險承受能力。
+      </footer>
+    </main>
+  </div>
+
+  <!-- Right-Side Non-Overlapping Voice Guide Panel -->
+  <aside class="audio-dock" id="audioDock" aria-live="polite" aria-label="語音導讀控制台">
+    <div class="dock-header">
+      <div class="dock-heading">
+        <span>🎙️</span>
+        <span>語音導讀控制台</span>
+      </div>
+      <button class="dock-close" onclick="stopVoiceTour()" title="關閉導讀並恢復置中排版">✕</button>
+    </div>
+
+    <div class="dock-status-row">
+      <span class="dock-step-badge" id="dockStepBadge">導讀 1 / 9</span>
+      <span class="dock-cue-count" id="dockCueCount">第 1 / 3 句</span>
+    </div>
+
+    <div class="dock-step-title" id="dockStepTitle">總覽與核心數字</div>
+    <div class="dock-caption" id="dockCaption">按下「語音導讀」後，畫面會自動對準正在講解的區塊，由右側陪伴您一步步看懂報告。</div>
+
+    <div class="dock-progress">
+      <div class="dock-progress-fill" id="dockProgressFill"></div>
+    </div>
+
+    <div class="dock-controls">
+      <button class="dock-btn" onclick="prevTourStep()" title="上一節">⏮ 上節</button>
+      <button class="dock-btn primary" id="dockPlayPauseBtn" onclick="togglePlayPause()">⏸ 暫停</button>
+      <button class="dock-btn" onclick="nextTourStep()" title="下一節">⏭ 下節</button>
+      <button class="dock-btn" id="dockRateBtn" onclick="cycleSpeechRate()" title="切換語速">1.0x</button>
+    </div>
+
+    <div class="dock-chapters-label">章節快速跳轉（點擊即講解）</div>
+    <div class="dock-chapters" id="dockChapters"></div>
+  </aside>
+
+  <script>
+    /* ================= 1. CHART & TABLE LOGIC ================= */
+    const chartData = [
+      { id: '2004', label: '2004 兩顆子彈／宏調', group: 'early', drop: '-26%', taiex: 630, e0050: 475, e00631l: null, e00685l: null },
+      { id: '2008', label: '2008 全球金融海嘯', group: 'early', drop: '-58.3%', taiex: 2346, e0050: 775, e00631l: null, e00685l: null },
+      { id: '2011', label: '2011 歐債與美債危機', group: 'early', drop: '-28%', taiex: 890, e0050: 535, e00631l: null, e00685l: null },
+      { id: '2015', label: '2015 陸股與全球賣壓', group: 'early', drop: '-25.7%', taiex: 625, e0050: 375, e00631l: 385, e00685l: null },
+      { id: '2018', label: '2018 美中貿易戰', group: 'common', drop: '-17%', taiex: 315, e0050: 230, e00631l: 245, e00685l: 245 },
+      { id: '2020', label: '2020 COVID-19 急殺', group: 'common', drop: '-28.7%', taiex: 115, e0050: 116, e00631l: 109, e00685l: 112 },
+      { id: '2022', label: '2022 暴力升息空頭', group: 'common', drop: '-32%', taiex: 478, e0050: 478, e00631l: 457, e00685l: 445 },
+      { id: '2024', label: '2024–2025 雙重股災', group: 'common', drop: '-29%', taiex: 131, e0050: 130, e00631l: 156, e00685l: 153 }
+    ];
+
+    const seriesMeta = [
+      { key: 'taiex', name: '加權指數', color: '#64748b' },
+      { key: 'e0050', name: '0050', color: '#2563eb' },
+      { key: 'e00631l', name: '00631L', color: '#d97706' },
+      { key: 'e00685l', name: '00685L', color: '#059669' }
+    ];
+
+    function renderChart(mode) {
+      const rows = mode === 'common' ? chartData.filter(d => d.group === 'common') : chartData;
+      const maxVal = mode === 'common' ? 540 : 2500;
+      const ticks = mode === 'common' ? [0, 100, 200, 300, 400, 500] : [0, 500, 1000, 1500, 2000, 2500];
+
+      const leftPad = 170, rightPad = 72, topPad = 22, bottomPad = 34;
+      const barH = mode === 'common' ? 16 : 13;
+      const barGap = 4;
+      const groupGap = mode === 'common' ? 24 : 18;
+      const chartW = 680;
+      const totalW = leftPad + chartW + rightPad;
+
+      let yCursor = topPad;
+      const rowPositions = rows.map(r => {
+        const activeSeries = seriesMeta.filter(s => r[s.key] !== null);
+        const h = activeSeries.length * (barH + barGap) - barGap;
+        const pos = { r, activeSeries, y: yCursor, h };
+        yCursor += h + groupGap;
+        return pos;
+      });
+      const totalH = yCursor - groupGap + bottomPad;
+      const xScale = v => leftPad + (v / maxVal) * chartW;
+
+      let svg = `<svg viewBox="0 0 ${totalW} ${totalH}" width="100%" style="min-width:560px; display:block;" role="img" aria-label="谷底回前高天數對比長條圖">`;
+      ticks.forEach(t => {
+        const x = xScale(t);
+        svg += `<line x1="${x}" y1="${topPad - 8}" x2="${x}" y2="${totalH - bottomPad + 6}" stroke="#e2e8f0" stroke-dasharray="${t === 0 ? '0' : '4 4'}" />`;
+        svg += `<text x="${x}" y="${totalH - 10}" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="600">${t.toLocaleString()} 天</text>`;
+      });
+
+      rowPositions.forEach(({ r, activeSeries, y, h }) => {
+        const midY = y + h / 2;
+        svg += `<text x="${leftPad - 12}" y="${midY - 3}" text-anchor="end" fill="#0f172a" font-size="12.5" font-weight="700">${r.label}</text>`;
+        svg += `<text x="${leftPad - 12}" y="${midY + 12}" text-anchor="end" fill="#dc2626" font-size="11" font-weight="700">大盤 ${r.drop}</text>`;
+
+        activeSeries.forEach((s, idx) => {
+          const val = r[s.key];
+          const by = y + idx * (barH + barGap);
+          const bw = Math.max(4, (val / maxVal) * chartW);
+          svg += `<rect x="${leftPad}" y="${by}" width="${bw}" height="${barH}" rx="4" fill="${s.color}" opacity="0.92"><title>${r.label}｜${s.name}：約 ${val} 天</title></rect>`;
+          svg += `<text x="${leftPad + bw + 7}" y="${by + barH - 3}" fill="#334155" font-size="11" font-weight="700">${val} 天</text>`;
+        });
+      });
+
+      svg += `</svg>`;
+      document.getElementById('svgChartHost').innerHTML = svg;
+    }
+
+    function setChartMode(mode) {
+      document.getElementById('btnAll').classList.toggle('active', mode === 'all');
+      document.getElementById('btnCommon').classList.toggle('active', mode === 'common');
+      renderChart(mode);
+    }
+
+    function filterTable(mode) {
+      document.getElementById('tblAll').classList.toggle('active', mode === 'all');
+      document.getElementById('tblCommon').classList.toggle('active', mode === 'common');
+      document.querySelectorAll('#crashTable tbody tr').forEach(tr => {
+        tr.style.display = (mode === 'all' || tr.dataset.group === 'common') ? '' : 'none';
+      });
+    }
+
+    /* ================= 2. SIMULATOR LOGIC ================= */
+    let currentPreset = 'p50_50';
+    const presets = {
+      p100_0050: { name: '100% 0050', w0050: 1.0, wL2: 0.0, wCash: 0.0, horizon: '3 年以上', horizonSub: '搭配股息再投入與續抱紀律' },
+      p50_50: { name: '50% 00685L + 50% 現金', w0050: 0.0, wL2: 0.5, wCash: 0.5, horizon: '3～5 年', horizonSub: '搭配定期／偏離門檻再平衡' },
+      p80_20: { name: '80% 0050 + 20% 正2', w0050: 0.8, wL2: 0.2, wCash: 0.0, horizon: '3～5 年', horizonSub: '建議每年執行 1 次再平衡' },
+      p100_l2: { name: '100% 正2 (滿倉)', w0050: 0.0, wL2: 1.0, wCash: 0.0, horizon: '5 年以上（或採風控波段）', horizonSub: '須能承受資產腰斬以上震盪' }
+    };
+
+    function selectPreset(key) {
+      currentPreset = key;
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      updateSim();
+    }
+
+    function updateSim() {
+      const dropPct = parseFloat(document.getElementById('dropRange').value);
+      document.getElementById('dropVal').textContent = `-${dropPct}%`;
+      const d = dropPct / 100;
+      const l2Drop = Math.min(0.92, 1 - Math.pow(1 - d, 2) * 0.96);
+      const p = presets[currentPreset];
+      const exposure = p.w0050 * 1 + p.wL2 * 2;
+      const portDrop = p.w0050 * d + p.wL2 * l2Drop;
+      const recoverNeeded = (1 / (1 - portDrop) - 1) * 100;
+      const l2RecoverNeeded = (1 / (1 - l2Drop) - 1) * 100;
+
+      document.getElementById('mExposure').textContent = `${exposure.toFixed(2)}x`;
+      document.getElementById('mExposureSub').textContent =
+        p.wCash > 0 ? `含 ${Math.round(p.wCash * 100)}% 現金防禦緩衝` : (exposure > 1 ? '全額投入股市，無現金緩衝' : '經典全股市原型配置');
+      document.getElementById('mDrawdown').textContent = `-${(portDrop * 100).toFixed(1)}%`;
+      document.getElementById('mDrawdownSub').textContent =
+        p.wL2 > 0 ? `其中正 2 部位約跌 -${(l2Drop * 100).toFixed(1)}%` : `緊貼大盤原型回撤幅度`;
+      document.getElementById('mRecover').textContent = `+${recoverNeeded.toFixed(1)}%`;
+      document.getElementById('mRecoverSub').textContent =
+        currentPreset === 'p100_l2' ? `大盤須走出明確趨勢反彈才易快速回本` : `對照：若為滿倉正 2 則需 +${l2RecoverNeeded.toFixed(1)}%`;
+      document.getElementById('mHorizon').textContent = p.horizon;
+      document.getElementById('mHorizonSub').textContent = p.horizonSub;
+
+      let callout = '';
+      if (currentPreset === 'p50_50') {
+        callout = `<strong>策略解析（50:50 配置）：</strong>當台股重挫 -${dropPct}% 時，純正 2 雖跌約 -${(l2Drop*100).toFixed(1)}%，但因有 50% 現金墊底，總資產回撤被壓在 <strong>-${(portDrop*100).toFixed(1)}%</strong>；若於低檔將現金再平衡補回正 2，反彈修復力會更強。`;
+      } else if (currentPreset === 'p80_20') {
+        callout = `<strong>策略解析（80:20 增效）：</strong>台股重挫 -${dropPct}% 時，總回撤約 <strong>-${(portDrop*100).toFixed(1)}%</strong>，僅比純 0050 多出約 ${((portDrop - d)*100).toFixed(1)} 個百分點，卻能在多頭年穩健放大複利效果。`;
+      } else if (currentPreset === 'p100_l2') {
+        callout = `<strong>風險警示（滿倉正 2）：</strong>台股重挫 -${dropPct}% 時，帳面預估回撤達 <strong>-${(portDrop*100).toFixed(1)}%</strong>，須大漲 <strong>+${recoverNeeded.toFixed(1)}%</strong> 才能回到原點。若遇高檔震盪或連續回檔，心理壓力與波動耗損極大，切忌再開槓桿借貸。`;
+      } else {
+        callout = `<strong>策略解析（100% 0050）：</strong>台股重挫 -${dropPct}% 時回撤與大盤同步，無每日再平衡波動耗損；搭配股息持續再投入，歷次空頭都能憑藉時間穩步修復。`;
+      }
+      document.getElementById('simCallout').innerHTML = callout;
+    }
+
+    /* ================= 3. SYNCED CONVERSATIONAL VOICE GUIDE ENGINE ================= */
+    // Convert display symbols & ETF tickers into natural Taiwanese spoken Mandarin for TTS (zero stuttering)
+    function prepareSpeechText(caption) {
+      return caption
+        .replace(/00685L/g, '零零六八五 L')
+        .replace(/00631L/g, '零零六三一 L')
+        .replace(/0050/g, '零零五零')
+        .replace(/50:50/g, '五十比五十')
+        .replace(/80:20/g, '八十比二十')
+        .replace(/1\.0x/gi, '一倍')
+        .replace(/1\.2x/gi, '一點二倍')
+        .replace(/2\.0x/gi, '兩倍')
+        .replace(/1拆4|1 拆 4/g, '一拆四')
+        .replace(/1拆22|1 拆 22/g, '一拆二十二')
+        .replace(/1拆24|1 拆 24/g, '一拆二十四')
+        .replace(/COVID-19/gi, '新冠疫情')
+        .replace(/TAIEX/g, '台股加權指數')
+        .replace(/ATR/g, 'A T R 波動率')
+        .replace(/ETF/g, 'E T F')
+        .replace(/PK/gi, '對決')
+        .replace(/——/g, '，')
+        // Contextual percentage reading: avoid "重挫 跌百分之30" or "大漲 漲百分之112.6"
+        .replace(/(重挫|大跌|回檔|回撤|縮到|跌)\s*-(\d+(?:\.\d+)?)%/g, '$1百分之$2')
+        .replace(/(大漲|反彈|上漲|多賺|漲)\s*\+(\d+(?:\.\d+)?)%/g, '$1百分之$2')
+        .replace(/±(\d+(?:\.\d+)?)%/g, '正負百分之$1')
+        .replace(/-(\d+(?:\.\d+)?)%/g, '負百分之$1')
+        .replace(/\+(\d+(?:\.\d+)?)%/g, '正百分之$1')
+        .replace(/(\d+(?:\.\d+)?)%/g, '百分之$1')
+        .replace(/＋/g, '加上')
+        .replace(/／/g, '、')
+        .replace(/（[^）]*）/g, match => match.replace(/[（）]/g, '，'));
+    }
+
+    // Fine-grained tour steps: each cue syncs to exact sub-element (focusId) & UI state (action)
+    const tourSteps = [
+      {
+        id: 'sec-hero',
+        shortTitle: '總覽與核心數字',
+        title: '導覽開場：先看懂 4 個關鍵數字',
+        cues: [
+          {
+            focusId: 'sec-hero',
+            caption: '哈囉大家好！歡迎一起來看這份台股股災復原分析。接下來我會用輕鬆聊天的方式，一步一步帶你逛完九個重點，而且我講到哪裡，畫面就會自動幫你對準高亮喔！'
+          },
+          {
+            focusId: 'sec-hero',
+            caption: '這份資料從 2003 年 6 月 30 日，也就是 0050 剛上市那天算起，一路統計到 2026 年底，整整二十三年半，經歷了九次大大小小的股災。'
+          },
+          {
+            focusId: 'kpi-grid',
+            caption: '先看這四張重點卡片：不含息的大盤最慘曾套了 2,346 天，但含息的 0050 谷底爬回前高中位數只要約 425 天；而 00631L 跟 00685L 兩檔正 2 雖然反彈超快，但費率跟震盪耗損差很多，後面我們慢慢拆解。'
+          }
+        ]
+      },
+      {
+        id: 'timeline',
+        shortTitle: '1. 上市時間軸',
+        title: '第 1 節：四個標的各自經歷了幾次股災？',
+        cues: [
+          {
+            focusId: 'timeline-bars',
+            caption: '看數據前先對齊起跑線！0050 是老大哥，從 2003 年就掛牌，跟大盤一樣完整打完九場硬仗。'
+          },
+          {
+            focusId: 'timeline-bars',
+            caption: '00631L 是 2014 年底上市，打了近六場；00685L 是 2017 年掛牌，打了近五場。所以我們都用真實上市後的實戰成績來比，不拿假設數字硬湊，這樣看最準！'
+          }
+        ]
+      },
+      {
+        id: 'chart',
+        shortTitle: '2. 復原天數圖表',
+        title: '第 2 節：長條越短，代表爬出谷底越快！',
+        cues: [
+          {
+            focusId: 'svgChartHost',
+            action: () => setChartMode('all'),
+            caption: '大家看這張長條圖，長條越短越好，代表跌到谷底後越快漲回前高。現在看的是 2004 到 2025 年全貌，有沒有發現 2008 年灰色那條特別長？因為不含息大盤整整熬了六年多！'
+          },
+          {
+            focusId: 'svgChartHost',
+            action: () => setChartMode('common'),
+            caption: '為了看清楚近幾年三檔同台 PK，我幫大家切換到 2018 到 2025 年放大來看！'
+          },
+          {
+            focusId: 'svgChartHost',
+            caption: '你看 2020 年疫情跟 2022 年升息空頭，橘色 00631L 和綠色 00685L 兩檔正 2，居然都比藍色的 0050 還短，反彈更快創高！但到了最下面 2024 到 2025 年，正 2 反而比大盤慢了 25 天，這就是關鍵轉折。'
+          }
+        ]
+      },
+      {
+        id: 'table',
+        shortTitle: '3. 歷次股災明細',
+        title: '第 3 節：九次股災成績單與 2 個實戰盲點',
+        cues: [
+          {
+            focusId: 'row-2008',
+            action: () => filterTable('all'),
+            caption: '我們直接看明細表裡最有感的幾波！先看 2008 金融海嘯，大盤跌超過五成八，點數等了 6.4 年，但 0050 含息其實兩年出頭就從谷底爬回前高，足足快了四年多！'
+          },
+          {
+            focusId: 'row-2022',
+            caption: '再看 2022 年升息空頭，00631L 花了 457 天，比 0050 還早 21 天收復；而 00685L 因為內扣費低、又分散到全市場，當年還比 00631L 少跌了將近三個百分點。'
+          },
+          {
+            focusId: 'row-2026',
+            caption: '至於最下面黃色這列，是 2026 年底仍在進行中的高檔劇震。大盤從高點拉回近兩成八，但正 2 已經回檔超過四成，再次提醒大家震盪盤的威力。'
+          },
+          {
+            focusId: 'blindspot-1',
+            caption: '這裡有兩個一定要記得的實戰盲點！第一個：表裡算的是從谷底開始反彈的天數，如果你剛好買在最高點，還要加上前段下跌的時間。像 2022 年 00631L 從高點起算其實完整套牢了 738 天，超過兩年喔！'
+          },
+          {
+            focusId: 'blindspot-2',
+            caption: '第二個盲點：正 2 的逆價差紅利很吃台股高殖利率，未來如果大盤殖利率變低，紅利就會縮水；而且買正 2 之前要先開通槓桿交易資格，不是開完一般證券戶就能直接買喔。'
+          }
+        ]
+      },
+      {
+        id: 'insights',
+        shortTitle: '4. 三大關鍵發現',
+        title: '第 4 節：數據背後最顛覆直覺的三件事',
+        cues: [
+          {
+            focusId: 'insight-1',
+            caption: '把二十多年的數據整理完，有三個超反直覺的發現。第一個是：千萬別只盯著不含息大盤看，台股每年配息再投入的複利，才是讓你提早幾年解套的大功臣。'
+          },
+          {
+            focusId: 'insight-2',
+            caption: '第二個發現：為什麼正 2 跌超過一半，2020 跟 2022 年卻反而比 0050 更快創高？秘密就是台股期貨的除息逆價差，幫你免稅把兩倍股息滾進去，加上單邊大漲時每天越漲加碼越多！'
+          },
+          {
+            focusId: 'insight-3',
+            caption: '第三個發現是警訊：只要遇到像 2025 年連續重擊，或 2026 下半年那種大起大落的洗盤，波動耗損就會狠狠咬掉正 2 的獲利，甚至出現整年報酬反輸 0050 的狀況。'
+          }
+        ]
+      },
+      {
+        id: 'specs',
+        shortTitle: '5. 規格與優缺點',
+        title: '第 5 節：0050、00631L、00685L 怎麼挑？',
+        cues: [
+          {
+            focusId: 'specs-table',
+            caption: '好消息是，這三檔在 2025 到 2026 年都完成分割了！0050 一拆四、00631L 一拆二十二、00685L 一拆二十四，現在入手門檻都非常親民。'
+          },
+          {
+            focusId: 'etf-0050',
+            caption: '如果你想要安心存股、設定好定期定額就不用管，選 0050 最穩，沒有波動耗損；唯一要留意的是台積電占比快六成，而且高稅率族群領息會有稅跟二代健保。'
+          },
+          {
+            focusId: 'etf-00631l',
+            caption: '00631L 是正 2 裡成交量最大的霸主，價差超小，台積電領軍上漲的拉積盤爆發力很強，適合大資金做波段；不過它總內扣費高達 1.16%，長抱成本比較貴。'
+          },
+          {
+            focusId: 'etf-00685l',
+            caption: '00685L 則是長抱正 2 的省錢冠軍！總內扣只要 0.48%，不到 00631L 的一半，又分散到全市場加權指數，單價最低超好做再平衡，只要記得盤中掛限價單就好。'
+          }
+        ]
+      },
+      {
+        id: 'simulator',
+        shortTitle: '6. 互動壓力測試',
+        title: '第 6 節：親眼看看不同配置在股災跌多少',
+        cues: [
+          {
+            focusId: 'sim-results-box',
+            action: () => { document.getElementById('dropRange').value = 30; selectPreset('p100_l2'); },
+            caption: '這個壓力測試器很好玩，我先幫大家把大盤設成重挫 -30%，先點「100% 滿倉正 2」看看！哇，畫面顯示資產會大跌 -53.0%，之後要大漲 +112.6% 才能回本，心臟真的要很大顆。'
+          },
+          {
+            focusId: 'sim-results-box',
+            action: () => { document.getElementById('dropRange').value = 30; selectPreset('p50_50'); },
+            caption: '現在我幫你切換成「50% 00685L 加上 50% 現金」！你看數字瞬間變溫和了：總資產預估回撤縮到 -26.5%，只要反彈 +36.0% 就回本，比全買 0050 跌 -30% 還抗跌呢！等一下你自己也可以拉滑桿玩玩看。'
+          }
+        ]
+      },
+      {
+        id: 'playbook',
+        shortTitle: '7. 四大投資心法',
+        title: '第 7 節：進場前先記住這四招與兩條紅線',
+        cues: [
+          {
+            focusId: 'play-1',
+            caption: '進入心法篇！第一招最重要：不要陷入「全買 0050」還是「全買正 2」的二選一，請改用「總曝險比例」來搭，像五十比五十，或八十比二十，彈性大非常多。'
+          },
+          {
+            focusId: 'play-2',
+            caption: '第二招是紅色警戒線，絕對不要踩！第一，千萬別借錢融資或質押去買正 2，急殺時很容易直接被斷頭；第二，放進正 2 的錢至少要三到五年用不到。'
+          },
+          {
+            focusId: 'play-3',
+            caption: '第三招是把「長期配置帳戶」和「波段帳戶」分開管。長抱靠再平衡吃複利；要做波段就老實搭配均線或 ATR 移動停損，不要混在一起。'
+          },
+          {
+            focusId: 'play-4',
+            caption: '第四招是心理建設：回測顯示過去 0050 遇股災，從高點起算乖乖續抱的回本中位數約 469 天，比恐慌停損再買回的 597 天半快得多。一句話：抱得住的部位，才是好部位！'
+          }
+        ]
+      },
+      {
+        id: 'case-study',
+        shortTitle: '8. 100萬實戰範例',
+        title: '第 8 節：手上有 100 萬，怎麼長期有效獲利？',
+        cues: [
+          {
+            focusId: 'case-banner',
+            caption: '最後我們直接來算一筆 100 萬元的實戰帳！我們用「50 萬分批買 00685L，加上 50 萬放高利活存或短債」來示範，等效一樣是 1 倍大盤曝險，每半年或偏離正負 10% 就調回五十比五十。'
+          },
+          {
+            focusId: 'cycle-1',
+            caption: '故事開始囉！階段一：你手上有 50 萬 00685L 和 50 萬現金，總共 100 萬，隔壁朋友則是把 100 萬全部買進 0050。'
+          },
+          {
+            focusId: 'cycle-2',
+            caption: '階段二，遇到大盤重挫 -28% 的大股災！朋友的 0050 跌到剩 72 萬；你的 00685L 雖然腰斬剩 25 萬，但加上 50 萬現金還有 75 萬，反而比朋友少賠三萬塊！'
+          },
+          {
+            focusId: 'cycle-3',
+            caption: '關鍵的階段三來了！這時候你的 00685L 占比掉到三成三，觸發再平衡規則，所以你照表操課，從現金拿出 12.5 萬在谷底撿便宜加碼 00685L，變成兩邊各 37.5 萬。'
+          },
+          {
+            focusId: 'cycle-4',
+            caption: '來看階段四的成果！等大盤爬回前高、00685L 從谷底翻倍，你的 00685L 漲到 75 萬，加上 37.5 萬現金，總資產衝上 112.5 萬！隔壁朋友才剛解套打平，你已經淨賺 12.5 萬，接著依規則高檔賣出 18.75 萬，把兩邊調回各 56.25 萬。'
+          },
+          {
+            focusId: 'cycle-breakdown',
+            caption: '等一下，有人可能會問：總共只賺 12.5 萬，怎麼會賣出 18.75 萬呢？看下面這張拆解框就秒懂了！這 18.75 萬是連本帶利減碼四分之一持股，裡面有 15.625 萬是先收回原本投入的本金、3.125 萬是先落袋的已實現獲利；剩下的 9.375 萬獲利繼續留在帳上滾存，加起來剛好就是總獲利 12.5 萬，清清楚楚！'
+          },
+          {
+            focusId: 'case-compare-table',
+            caption: '當然這套方法不是唯一解。你看下面這張比較表，如果不想留一半現金，也有「80 萬 0050 加 20 萬 00685L」的 1.2 倍增效版，或是「100 萬分 12 個月定期定額買 0050」的超省心版本。'
+          },
+          {
+            focusId: 'case-pros',
+            caption: '總結五十比五十的優點：永遠有一半現金心理超安穩、把波動耗損反轉成低買高賣的紅利，而且免股利稅，50 萬現金賺的利息還遠遠超過 00685L 一年約 2,400 元的內扣費，超划算！'
+          },
+          {
+            focusId: 'case-cons',
+            caption: '不過缺點也要講清楚：第一，大牛市一路狂飆時會覺得比滿倉正 2 少賺；第二，股災時拿現金進場補貨很反人性；第三，為了怕連跌兩年提早打光現金，記得設三個月冷卻期，而且下單一定要掛限價單。'
+          },
+          {
+            focusId: 'case-study',
+            caption: '以上就是整份報告的九段語音導讀！你可以隨時點右側清單重聽任一段，或是自己動手玩玩圖表跟試算器。祝你投資順心、越抱越穩喔！'
+          }
+        ]
+      }
+    ];
+
+    const synth = window.speechSynthesis || null;
+    const rateOptions = [0.9, 1.0, 1.15, 1.3];
+    let rateIdx = 1;
+    let tourOpen = false;
+    let isPlaying = false;
+    let isPaused = false;
+    let curStepIdx = 0;
+    let curCueIdx = 0;
+    let selectedVoice = null;
+    let speakToken = 0;
+
+    function pickBestVoice() {
+      if (!synth) return;
+      const voices = synth.getVoices();
+      if (!voices || !voices.length) return;
+      selectedVoice =
+        voices.find(v => /zh[-_]TW/i.test(v.lang) && /Google|HsiaoChen|Meijia|Yating|YunJhe/i.test(v.name)) ||
+        voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+        voices.find(v => /zh/i.test(v.lang)) ||
+        voices[0];
+    }
+
+    if (synth) {
+      pickBestVoice();
+      if (typeof synth.onvoiceschanged !== 'undefined') {
+        synth.onvoiceschanged = pickBestVoice;
+      }
+    }
+
+    function buildChapterList() {
+      const host = document.getElementById('dockChapters');
+      host.innerHTML = tourSteps.map((s, i) => `
+        <button class="dock-chap-item" id="chapBtn-${i}" onclick="startVoiceTour(${i})">
+          <span class="chap-num">${i + 1}</span>
+          <span>${s.shortTitle}</span>
+        </button>
+      `).join('');
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.tour-active').forEach(el => el.classList.remove('tour-active'));
+      document.querySelectorAll('.sub-focus').forEach(el => el.classList.remove('sub-focus'));
+    }
+
+    function syncVisualToCue(stepIdx, cueIdx) {
+      clearHighlights();
+      const step = tourSteps[stepIdx];
+      const cue = step.cues[cueIdx];
+
+      // 1. Highlight parent section
+      const secEl = document.getElementById(step.id);
+      if (secEl) secEl.classList.add('tour-active');
+
+      // 2. Run any UI state action (e.g., switch chart tab or simulator preset)
+      if (cue && typeof cue.action === 'function') {
+        cue.action();
+      }
+
+      // 3. Highlight & scroll to exact sub-element
+      const focusEl = (cue && cue.focusId) ? document.getElementById(cue.focusId) : secEl;
+      if (focusEl) {
+        if (focusEl !== secEl) {
+          focusEl.classList.add('sub-focus');
+          focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          focusEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      // 4. Update dock status, chapter highlight & progress bar
+      document.getElementById('dockStepBadge').textContent = `導讀 ${stepIdx + 1} / ${tourSteps.length}`;
+      document.getElementById('dockCueCount').textContent = `第 ${cueIdx + 1} / ${step.cues.length} 句`;
+      document.getElementById('dockStepTitle').textContent = step.title;
+      document.getElementById('dockCaption').textContent = cue ? cue.caption : '';
+
+      document.querySelectorAll('.dock-chap-item').forEach((btn, i) => {
+        btn.classList.toggle('active', i === stepIdx);
+      });
+      const activeChap = document.getElementById(`chapBtn-${stepIdx}`);
+      if (activeChap) {
+        activeChap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // Calculate smooth overall progress across all cues
+      const totalCues = tourSteps.reduce((acc, s) => acc + s.cues.length, 0);
+      let doneCues = 0;
+      for (let i = 0; i < stepIdx; i++) doneCues += tourSteps[i].cues.length;
+      doneCues += (cueIdx + 1);
+      document.getElementById('dockProgressFill').style.width = `${(doneCues / totalCues) * 100}%`;
+    }
+
+    function updateNavButton() {
+      const navBtn = document.getElementById('navVoiceBtn');
+      const navTxt = document.getElementById('navVoiceText');
+      const playBtn = document.getElementById('dockPlayPauseBtn');
+      if (tourOpen && isPlaying && !isPaused) {
+        navBtn.classList.add('playing');
+        navTxt.textContent = '導讀播放中';
+        playBtn.textContent = '⏸ 暫停';
+      } else if (tourOpen && isPaused) {
+        navBtn.classList.remove('playing');
+        navTxt.textContent = '繼續導讀';
+        playBtn.textContent = '▶ 繼續';
+      } else {
+        navBtn.classList.remove('playing');
+        navTxt.textContent = '語音導讀';
+        playBtn.textContent = '▶ 播放';
+      }
+    }
+
+    function speakCurrentCue(token) {
+      if (token !== speakToken) return;
+      const step = tourSteps[curStepIdx];
+      if (!step) {
+        isPlaying = false;
+        isPaused = false;
+        updateNavButton();
+        document.getElementById('dockCaption').textContent = '✅ 全部九段語音導讀已結束！您可以點擊右側任一章節重聽，或直接操作圖表與壓力測試器。';
+        return;
+      }
+
+      if (curCueIdx >= step.cues.length) {
+        curStepIdx++;
+        curCueIdx = 0;
+        if (curStepIdx < tourSteps.length) {
+          setTimeout(() => speakCurrentCue(token), 360);
+        } else {
+          isPlaying = false;
+          isPaused = false;
+          updateNavButton();
+          document.getElementById('dockCaption').textContent = '✅ 全部九段語音導讀已結束！您可以點擊右側任一章節重聽，或直接操作圖表與壓力測試器。';
+        }
+        return;
+      }
+
+      syncVisualToCue(curStepIdx, curCueIdx);
+      const cue = step.cues[curCueIdx];
+
+      if (!synth) {
+        isPlaying = false;
+        isPaused = true;
+        updateNavButton();
+        document.getElementById('dockCaption').textContent = `（此瀏覽器未啟用語音合成，請以文字導讀閱讀）${cue.caption}`;
+        return;
+      }
+
+      try { synth.cancel(); } catch (e) {}
+      const spokenText = prepareSpeechText(cue.caption);
+      const utter = new SpeechSynthesisUtterance(spokenText);
+      utter.lang = 'zh-TW';
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = rateOptions[rateIdx];
+      utter.pitch = 1.0;
+
+      utter.onend = () => {
+        if (token !== speakToken || !isPlaying || isPaused) return;
+        curCueIdx++;
+        speakCurrentCue(token);
+      };
+      utter.onerror = () => {
+        if (token !== speakToken || !isPlaying || isPaused) return;
+        curCueIdx++;
+        setTimeout(() => speakCurrentCue(token), 250);
+      };
+
+      synth.speak(utter);
+    }
+
+    function startVoiceTour(stepIndex = 0) {
+      tourOpen = true;
+      isPlaying = true;
+      isPaused = false;
+      curStepIdx = Math.max(0, Math.min(stepIndex, tourSteps.length - 1));
+      curCueIdx = 0;
+      speakToken++;
+      if (!selectedVoice) pickBestVoice();
+      document.body.classList.add('tour-open');
+      document.getElementById('audioDock').classList.add('visible');
+      updateNavButton();
+      const token = speakToken;
+      // Short delay so layout shifts smoothly before scrolling
+      setTimeout(() => speakCurrentCue(token), 260);
+    }
+
+    function toggleVoiceTour() {
+      if (!tourOpen) {
+        startVoiceTour(0);
+      } else {
+        togglePlayPause();
+      }
+    }
+
+    function togglePlayPause() {
+      if (!tourOpen) {
+        startVoiceTour(0);
+        return;
+      }
+      if (isPlaying && !isPaused) {
+        isPaused = true;
+        speakToken++;
+        if (synth) { try { synth.cancel(); } catch (e) {} }
+        updateNavButton();
+      } else {
+        isPlaying = true;
+        isPaused = false;
+        if (curStepIdx >= tourSteps.length) {
+          curStepIdx = 0;
+          curCueIdx = 0;
+        }
+        speakToken++;
+        updateNavButton();
+        speakCurrentCue(speakToken);
+      }
+    }
+
+    function nextTourStep() {
+      startVoiceTour(Math.min(curStepIdx + 1, tourSteps.length - 1));
+    }
+
+    function prevTourStep() {
+      startVoiceTour(Math.max(curStepIdx - 1, 0));
+    }
+
+    function cycleSpeechRate() {
+      rateIdx = (rateIdx + 1) % rateOptions.length;
+      document.getElementById('dockRateBtn').textContent = `${rateOptions[rateIdx]}x`;
+      if (tourOpen && isPlaying && !isPaused) {
+        speakToken++;
+        speakCurrentCue(speakToken);
+      }
+    }
+
+    function stopVoiceTour() {
+      tourOpen = false;
+      isPlaying = false;
+      isPaused = false;
+      speakToken++;
+      if (synth) { try { synth.cancel(); } catch (e) {} }
+      clearHighlights();
+      document.body.classList.remove('tour-open');
+      document.getElementById('audioDock').classList.remove('visible');
+      updateNavButton();
+    }
+
+    window.addEventListener('beforeunload', () => {
+      if (synth) { try { synth.cancel(); } catch (e) {} }
+    });
+
+    // Initialize
+    renderChart('all');
+    updateSim();
+    buildChapterList();
+  </script>
+</body>
+</html>
